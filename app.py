@@ -7,18 +7,18 @@ HTML_TEMPLATE = """
 <!DOCTYPE html>
 <html>
 <head>
-    <title>DevOps Training Portal</title>
+    <title>Travel Explorer</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #dbeafe, #ede9fe);
+            background: linear-gradient(135deg, #dbeafe, #fef3c7);
             margin: 0;
             padding: 0;
         }
 
         nav {
-            background-color: #172554;
+            background-color: #123047;
             padding: 20px;
             text-align: center;
         }
@@ -28,17 +28,16 @@ HTML_TEMPLATE = """
             text-decoration: none;
             margin: 15px;
             font-weight: bold;
-            font-size: 16px;
         }
 
         nav a:hover {
-            color: #38bdf8;
+            color: #facc15;
         }
 
         .container {
-            background-color: white;
+            background: white;
             max-width: 750px;
-            margin: 70px auto;
+            margin: 60px auto;
             padding: 40px;
             text-align: center;
             border-radius: 15px;
@@ -46,7 +45,7 @@ HTML_TEMPLATE = """
         }
 
         h1 {
-            color: #2563eb;
+            color: #0284c7;
         }
 
         p {
@@ -57,7 +56,7 @@ HTML_TEMPLATE = """
 
         .button {
             display: inline-block;
-            background-color: #2563eb;
+            background: #0284c7;
             color: white;
             padding: 12px 25px;
             text-decoration: none;
@@ -66,11 +65,11 @@ HTML_TEMPLATE = """
         }
 
         .button:hover {
-            background-color: #1d4ed8;
+            background: #0369a1;
         }
 
         footer {
-            background-color: #172554;
+            background: #123047;
             color: white;
             text-align: center;
             padding: 15px;
@@ -83,7 +82,7 @@ HTML_TEMPLATE = """
     <nav>
         <a href="/">Home</a>
         <a href="/about">About</a>
-        <a href="/courses">Courses</a>
+        <a href="/destinations">Destinations</a>
         <a href="/contact">Contact</a>
     </nav>
 
@@ -92,7 +91,7 @@ HTML_TEMPLATE = """
     </div>
 
     <footer>
-        DevOps Training Portal | Python Flask Application
+        Travel Explorer | Explore the World 🌍
     </footer>
 
 </body>
@@ -105,10 +104,10 @@ def home():
     return render_template_string(
         HTML_TEMPLATE,
         content="""
-        <h1>Welcome to My Flask Application 🚀</h1>
-        <p>Welcome to our Cloud and DevOps Training Portal.</p>
-        <p>Learn, Practice and Build Your Technical Skills!</p>
-        <a class="button" href="/courses">Explore Courses</a>
+        <h1>Welcome to Travel Explorer 🌍</h1>
+        <p>Discover beautiful places and plan your next adventure.</p>
+        <p>Your journey begins here!</p>
+        <a class="button" href="/destinations">Explore Destinations</a>
         """
     )
 
@@ -118,25 +117,24 @@ def about():
     return render_template_string(
         HTML_TEMPLATE,
         content="""
-        <h1>About Us 🌟</h1>
-        <p>Welcome to SURESHKUMAR DevOps Class.</p>
-        <p>Explore practical training in Python, AWS, Linux,
-        Docker and DevOps technologies.</p>
+        <h1>About Us ✈️</h1>
+        <p>Travel Explorer helps you discover exciting destinations.</p>
+        <p>Explore new places, experience different cultures
+        and create unforgettable memories.</p>
         """
     )
 
 
-@app.route("/courses")
-def courses():
+@app.route("/destinations")
+def destinations():
     return render_template_string(
         HTML_TEMPLATE,
         content="""
-        <h1>Our Training Programs 💻</h1>
-        <p>🐍 Python Programming</p>
-        <p>☁️ AWS Cloud Computing</p>
-        <p>🐧 Linux Administration</p>
-        <p>🐳 Docker & Containerization</p>
-        <p>⚙️ Jenkins & CI/CD</p>
+        <h1>Popular Destinations 🏝️</h1>
+        <p>🏔️ Ooty - Beautiful Hill Station</p>
+        <p>🌴 Kerala - God's Own Country</p>
+        <p>🏰 Jaipur - The Pink City</p>
+        <p>🌊 Goa - Beaches and Adventure</p>
         """
     )
 
@@ -147,12 +145,14 @@ def contact():
         HTML_TEMPLATE,
         content="""
         <h1>Contact Us 📞</h1>
-        <p>For Training Enquiries</p>
-        <h2 style="color:red;">+91 9688023053</h2>
-        <p>SURESHKUMAR DevOps Class</p>
+        <p>Planning your next trip?</p>
+        <p>Contact our travel team for enquiries.</p>
+        <p><strong>Email:</strong> travel@example.com</p>
+        <p>We are happy to help you!</p>
         """
     )
 
 
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=5000)
+

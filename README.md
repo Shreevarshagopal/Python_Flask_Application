@@ -2,15 +2,15 @@
 
 ### ☁️ Cloud & DevOps Project
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white](https://img.shields.io/badge/Flask-000000?style=for-the-badge\&logo=flask\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/AWS_EC2-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white](https://img.shields.io/badge/AWS_EC2-FF9900?style=for-the-badge\&logo=amazonaws\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge\&logo=jenkins\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge\&logo=docker\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white](https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge\&logo=pytest\&logoColor=white)" />
-\</p>
+<p align="center">
+&#x20; <img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />
+&#x20; <img src="[https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white](https://img.shields.io/badge/Flask-000000?style=for-the-badge\&logo=flask\&logoColor=white)" />
+&#x20; <img src="[https://img.shields.io/badge/AWS_EC2-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white](https://img.shields.io/badge/AWS_EC2-FF9900?style=for-the-badge\&logo=amazonaws\&logoColor=white)" />
+&#x20; <img src="[https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge\&logo=jenkins\&logoColor=white)" />
+&#x20; <img src="[https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge\&logo=docker\&logoColor=white)" />
+&#x20; <img src="[https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)" />
+&#x20; <img src="[https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white](https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge\&logo=pytest\&logoColor=white)" />
+</p>
 
 ---
 
@@ -172,7 +172,7 @@ Created a Dockerfile to define the environment and instructions required to pack
 ```bash
 docker build -t flask-app .
 docker images
-docker run -d -p 5000:5000 flask-app
+docker run -itd --name flaskcontainer -p 5000:5000 flask-app
 docker ps
 ```
 
@@ -183,10 +183,14 @@ Created a Pytest test case to validate the output of a function in the Flask app
 **Example test case:**
 
 ```python
-from app import sktechopsmobilenumber
+from app import app
 
-def test_sktechopsmobilenumber():
-    assert sktechopsmobilenumber() == '<h1 style="color:red;">FOR TRAINING ENQUIRY: +91 9688023053</h1>'
+def test_contact():
+    response = app.test_client().get("/contact")
+
+    assert response.status_code == 200
+    assert b"Planning your next trip?" in response.data
+    assert b"travel@example.com" in response.data
 ```
 
 **Test execution command:**
@@ -203,29 +207,10 @@ Flask-App/
 ├── app.py
 ├── test_app.py
 ├── Dockerfile
-├── README.md
-│
-└── screenshots/
-    ├── github-repository.png
-    ├── jenkins-dashboard.png
-    ├── jenkins-build.png
-    ├── aws-ec2.png
-    └── docker.png
+├── jenkins.sh
+└── README.md
+
 ```
-
-## 📸 Project Screenshots
-
-Add screenshots of your actual implementation below.
-
-| Component         | Screenshot                                               |
-| :---------------- | :------------------------------------------------------- |
-| GitHub Repository | Add `github-repository.png`                              |
-| Jenkins Dashboard | Add `jenkins-dashboard.png`                              |
-| Jenkins Build     | Add `jenkins-build.png`                                  |
-| AWS EC2 Instance  | Add `aws-ec2.png`                                        |
-| Docker            | Add `docker.png`                                         |
-| Pytest            | Add `pytest-success.png` after successful test execution |
-
 ## 📚 Key Learnings
 
 Through this hands-on project, I gained exposure to:
@@ -261,4 +246,4 @@ Cloud & DevOps Enthusiast
 
 ---
 
-\<p align="center">   ⭐ \<b>Thank you for visiting my project!\</b>   \<br/>   \<i>Learning by building, experimenting and improving.\</i> \</p>
+<p align="center">   ⭐ <b>Thank you for visiting my project!</b>   <br/>   <i>Learning by building, experimenting and improving.</i> </p>
